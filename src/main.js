@@ -1,5 +1,6 @@
 import "./style.css";
 import { supabase } from "./supabase.js";
+import { renderForm } from "./form.js";
 
 const app = document.querySelector("#app");
 let currentUserId = null;
@@ -43,28 +44,22 @@ function showLogin() {
 // ---------- Eingeloggte Ansicht (vorerst nur Test) ----------
 async function showApp(user) {
   app.innerHTML = `
-    <main class="card">
-      <h1>Eingeloggt ✅</h1>
+    <main class="card wide">
+      <h1>Familien-Wochenrückblick</h1>
       <p id="who">Lade Profil …</p>
-      <button id="logout">Logout</button>
+      <section id="form"></section>
+      <button id="logout" class="secondary">Logout</button>
     </main>`;
 
   document.querySelector("#logout").addEventListener("click", () => supabase.auth.signOut());
 
-  // Test: Profil lesen (prüft nebenbei RLS und Grants)
   const { data, error } = await supabase
-    .from("profiles")
-    .select("name, emoji")
-    .eq("id", user.id)
-    .single();
-
+    .from("profiles").select("name, emoji").eq("id", user.id).single();
   const who = document.querySelector("#who");
-  if (error) {
-    console.error(error);
-    who.textContent = "Profil konnte nicht geladen werden (siehe Konsole).";
-  } else {
-    who.textContent = `${data.emoji} ${data.name} (${user.email})`;
-  }
+  if (error) { console.error(error); who.textContent = user.email; }
+  else who.textContent = `${data.emoji} ${data.name}`;
+
+  await renderForm(document.querySelector("#form"), user);
 }
 
 // ---------- Session-Steuerung ----------
