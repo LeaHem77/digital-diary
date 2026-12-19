@@ -1,0 +1,28 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 1rem;
+  background: #f5f5f5;
+}
+
+.card {
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+}
+
+input,
+button {
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.msg {
+  color: #555;
+  font-size: 0.9rem;
+}
