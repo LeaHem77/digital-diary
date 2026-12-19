@@ -1,6 +1,7 @@
 import "./style.css";
 import { supabase } from "./supabase.js";
 import { renderForm } from "./form.js";
+if (import.meta.env.DEV) window.supabase = supabase;
 
 const app = document.querySelector("#app");
 let currentUserId = null;
